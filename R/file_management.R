@@ -42,23 +42,22 @@
 #'
 #' @export
 #' @export
-remove_files <- function(path, 
-                         recursive = TRUE, 
-                         timeout = 60, 
+remove_files <- function(path,
+                         recursive = TRUE,
+                         timeout = 60,
                          wait = 0.5) {
   if(length(path) > 0){
-    
+
     start_time <- Sys.time()
-    
+
     repeat {
-      cat(".")
       # Safety: stop if timeout reached
       if (as.numeric(difftime(Sys.time(), start_time, units = "secs")) > timeout) {
         warning("Cleanup timed out before completion")
         return(invisible(FALSE))
       }
-      
-      
+
+
       # Close all connections
       suppressWarnings(closeAllConnections())
       success <- unlist(lapply(path, function(x) {
@@ -73,22 +72,22 @@ remove_files <- function(path,
             deletefiles <- list.files(x,full.names = TRUE, recursive = recursive)
             deletedirs  <- list.dirs(x,full.names = TRUE, recursive = recursive)
             delete      <- levels(as.factor(c(deletefiles, deletedirs)))
-            
+
             # Delete directories
             if (length(delete) > 0) {
               res = unlink(delete, recursive = TRUE, force = TRUE)
               return(res == 0)
             } else {return(TRUE)}
-            
+
           } else {
             return(TRUE)
           }
         }
       }))
       if(length(which(!success)) == 0) {
-        cat("\n")  
+        cat("\n")
         break}
-      
+
       Sys.sleep(wait)
     }
   }

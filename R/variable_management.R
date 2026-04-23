@@ -28,3 +28,9 @@ add0 <- function(data) unlist(lapply(data,
                                          if(nchar(x) == 1)
                                            paste0("0", x) else x
 ))
+
+
+
+
+coalesce_if_null <- function(x)
+  if(is.null(x)) NA else  x
