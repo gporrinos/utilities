@@ -21,7 +21,7 @@
 #'
 #' @export
 create_new_var_after <- function(new_var, ref_var, data, class){
-  as.class = get(paste0("as.", "class"))
+  as.class = get(paste0("as.", class))
   if(!is.null(data)){
     if(ref_var %in% names(data)){
       if(!new_var %in% colnames(data)){
