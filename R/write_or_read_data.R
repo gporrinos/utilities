@@ -23,8 +23,8 @@
 #' @details
 #' For CSV output:
 #' \itemize{
-#'   \item If `csv_separator` is provided, it determines whether `write.csv()`
-#'   or `write.csv2()` is used.
+#'   \item If `csv_separator` is provided, it determines whether `utils::write.csv()`
+#'   or `utils::write.csv2()` is used.
 #'   \item If `csv_separator` is `NULL`, the system decimal separator is used
 #'   to infer the appropriate CSV format.
 #' }
@@ -42,17 +42,17 @@ writeDAT <- function(data, fileformat, filepath, csv_separator = NULL, sheetname
   if(fileformat == "csv"){
     if(!is.null(csv_separator)) {
       if(csv_separator == ",") {
-        write.csv(data, filepath, row.names = FALSE)
+        utils::write.csv(data, filepath, row.names = FALSE)
       } else if(csv_separator == ";") {
-        write.csv2(data, filepath, row.names = FALSE)
+        utils::write.csv2(data, filepath, row.names = FALSE)
       } else {
         stop("csv_separator must be ',' or ';'")
       }
     } else {
       if(Sys.localeconv()[which(names(Sys.localeconv()) == "decimal_point")] == ".") {
-        write.csv(data, filepath, row.names = FALSE)  
+        utils::write.csv(data, filepath, row.names = FALSE)
       } else {
-        write.csv2(data, filepath, row.names = FALSE)
+        utils::write.csv2(data, filepath, row.names = FALSE)
       }
     }
   }
@@ -88,8 +88,8 @@ writeDAT <- function(data, fileformat, filepath, csv_separator = NULL, sheetname
 #' @details
 #' For CSV files:
 #' \itemize{
-#'   \item If `csv_separator` is provided, it determines whether `read.csv()`
-#'   or `read.csv2()` is used.
+#'   \item If `csv_separator` is provided, it determines whether `utils::read.csv()`
+#'   or `utils::read.csv2()` is used.
 #'   \item If `csv_separator` is `NULL`, the system decimal separator is used
 #'   to infer the appropriate format.
 #' }
@@ -116,17 +116,17 @@ readDAT <- function(sheetname = NULL, filepath, fileformat, csv_separator = NULL
   if(fileformat == "csv"){
     if(!is.null(csv_separator)) {
       if(csv_separator == ",") {
-        return(read.csv(filepath))
+        return(utils::read.csv(filepath))
       } else  if(csv_separator == ";") {
-        return(read.csv2(filepath))
+        return(utils::read.csv2(filepath))
       } else {
         stop("csv_separator must be ',' or ';'")
       }
     } else {
       if(Sys.localeconv()[which(names(Sys.localeconv()) == "decimal_point")] == ".") {
-        return(read.csv(filepath))
+        return(utils::read.csv(filepath))
       } else {
-        return(read.csv2(filepath))
+        return(utils::read.csv2(filepath))
       }
     }
   }

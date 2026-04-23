@@ -23,8 +23,8 @@
 #'
 #' @export
 #' @export
-add0 <- function(data, ) unlist(lapply(data, 
-                                       function(x) 
-                                         if(nchar(x) == 1) 
+add0 <- function(data) unlist(lapply(data,
+                                       function(x)
+                                         if(nchar(x) == 1)
                                            paste0("0", x) else x
 ))

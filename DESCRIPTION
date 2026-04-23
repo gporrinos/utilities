@@ -1,11 +1,13 @@
 Package: utilities
-Title: What the Package Does (One Line, Title Case)
+Title: Utilities for various data and file management
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person("Guillermo", "Porriños", email = "grmo.prieto@outlook.com", role = c("aut", "cre"))
+Description: Utilities for data management including saving files in csv or xlsx depending on user choice, auto-selecting "," or ";" as column separator etc.
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
+Imports:
+    readxl,
+    writexl
